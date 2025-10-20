@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><$BlogPageTitle$></title>
+  <$BlogMetaData$>
+
+  <style>
+    body {
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px 10px;
+      text-align: center;
+      font: 14px/1.5 "Trebuchet MS", Verdana, Arial, sans-serif;
+      color: #333;
+    }
+    #header h1 a { text-decoration: none; color: #258; }
+    #sidebar { margin-top: 20px; }
+    .box {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+    .sidebar-title {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #222;
+    }
+    #claimBtn {
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #0078ff, #00c6ff);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    #claimBtn:hover {
+      transform: scale(1.05);
+    }
+    #claimBtn:disabled {
+      background: #777;
+      cursor: not-allowed;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="content">
+    <!-- Header -->
+    <div id="header">
+      <h1 id="blog-title">
+        <ItemPage>
+          <a href="<$BlogURL$>"><$BlogTitle$></a>
+        </ItemPage>
+      </h1>
+      <p id="description"><$BlogDescription$></p>
+    </div>
+
+    <!-- Main -->
+    <div id="main">
+      <Blogger>
+        <BlogDateHeader>
+          <h2 class="date-header"><$BlogDateHeaderDate$></h2>
+        </BlogDateHeader>
+
+        <div class="post">
+          <a name="<$BlogItemNumber$>"></a>
+          <BlogItemTitle>
+            <BlogItemUrl>
+              <a href="<$BlogItemUrl$>" class="title-link">
+                <h3 class="post-title"><$BlogItemTitle$></h3>
+              </a>
+            </BlogItemUrl>
+          </BlogItemTitle>
+
+          <div class="post-body">
+            <p><$BlogItemBody$></p>
+          </div>
+            
+          <p class="post-footer">
+            <em><$I18NPostedByAuthorNickname$> @ 
+              <a href="<$BlogItemPermalinkUrl$>"><$BlogItemDateTime$></a>
+            </em>
+            <BlogItemCommentsEnabled>
+              <a class="comment-link" href="<$BlogItemCommentCreate$>" <$BlogItemCommentFormOnclick$> >
+                <$I18NNumComments$>
+              </a>
+            </BlogItemCommentsEnabled>
+            <$BlogItemControl$>
+          </p>
+        </div>
+      </Blogger>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+      <$BlogMemberProfile$>
+
+      <!-- Claim Bonus Section -->
+      <div class="box">
+        <h2 class="sidebar-title">Claim Bonus</h2>
+        <div style="text-align:center; padding:10px;">
+          <button id="claimBtn"><span id="btnText">Claim Bonus</span></button>
+        </div>
+      </div>
+
+      <p id="powered-by">
+        <a href="https://www.blogger.com">
+          <img src="//buttons.blogger.com/bloggerbutton1.gif" alt="Powered by Blogger" />
+        </a>
+      </p>
+      <p id="blogfeeds"><$BlogFeedsVertical$></p>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+      <hr />
+      <p>&nbsp;</p>
+    </div>
+  </div>
+                 
+  <!-- Claim Bonus Script -->
+  <script>
+    const links = [
+      "https://manyielding.com/k71b8w5wmj?key=21d1281dbdd9e2ef67c895f1661868da",
+      "https://manyielding.com/b950brdw5t?key=6be9464c3c7b88a85f4311f3dd3ca1c5"
+    ];
+
+    const claimBtn = document.getElementById("claimBtn");
+    const btnText = document.getElementById("btnText");
+
+    claimBtn.addEventListener("click", async () => {
+      claimBtn.disabled = true;
+      btnText.innerText = "Processing...";
+      
+      for (const link of links) {
+        window.open(link, "_blank", "noopener,noreferrer");
+        await new Promise(r => setTimeout(r, 1500)); // delay 1.5 sec between links
+      }
+
+      btnText.innerText = "All links opened ✅";
+    });
+  </script>
+
+  <!-- Monetag SDK Integration -->
+  <script src='//libtl.com/sdk.js' data-zone='YOUR_ZONE_ID' data-sdk='show_YOUR_ZONE_ID'></script>
+</body>
+</html>
